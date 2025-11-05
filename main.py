@@ -11,7 +11,7 @@ Example:
     add_numbers(-1, 4) -> 3
 """
 def add_numbers(a, b):
-    pass
+    return a + b
 
 
 # Exercise 2: Subtract Numbers
@@ -23,7 +23,7 @@ Example:
     subtract_numbers(3, 5) -> -2
 """
 def subtract_numbers(a, b):
-    pass
+    return a - b
 
 
 # Exercise 3: FruitLoop
@@ -42,7 +42,15 @@ Example:
     Loop
 """
 def fruitloop(n):
-    pass
+    for i in range(1, n+1):
+        if i % 3 == 0 and i % 5 != 0:
+            print("Fruit")
+        elif i % 5 == 0 and i % 3 != 0:
+            print("Loop")
+        elif i % 3 == 0 and i % 5 == 0:
+            print("FruitLoop")
+        else:
+            print(i)
 
 
 # Exercise 4: Fibonacci
@@ -54,7 +62,11 @@ Example:
     fibonacci(7) -> 13
 """
 def fibonacci(n: int):
-    pass
+    if n <= 0:
+        return 0
+    if n == 1:
+        return 1
+    return fibonacci(n-1) + fibonacci(n-2)
 
 
 # Exercise 5: Find Maximum
@@ -66,7 +78,11 @@ Example:
     find_max([-1,-5,-3]) -> -1
 """
 def find_max(numbers: list):
-    pass
+    # ordered = sorted(numbers)
+    # max = ordered[-1]
+    if len(numbers) < 1:
+        return None
+    return max(numbers)
 
 
 # Exercise 6: Find Minimum
@@ -78,7 +94,9 @@ Example:
     find_min([-1,-5,-3]) -> -5
 """
 def find_min(numbers: list):
-    pass
+    if len(numbers) < 1:
+        return None
+    return min(numbers)
 
 
 # Exercise 7: Person Class
@@ -98,10 +116,11 @@ Example:
 """
 class Person:
     def __init__(self, name: str, age: int):
-        pass
+        self.name = name
+        self.age = age
 
     def greet(self):
-        pass
+        return f"Hello, my name is {self.name} and I am {self.age} years old."
 
 
 
@@ -110,15 +129,14 @@ class Person:
 # Example usage (can be removed or commented out during testing)
 # This part is just for demonstration and won't be executed during tests.
 # Remove docstrings to see how the functions and class work.
-"""
-if __name__ == "__main__":
-    # Example usage (can be removed or commented out during testing)
-    print(add_numbers(2, 3))  # Should print 5
-    print(subtract_numbers(5, 3))  # Should print 2
-    fruitloop(15)  # Should print numbers and words as per the rules
-    print(fibonacci(10))  # Should print 55
-    print(find_max([1, 2, 3, 4, 5]))  # Should print 5
-    print(find_min([1, 2, 3, 4, 5]))  # Should print 1
-    p = Person("Alice", 25)
-    print(p.greet())  # Should print greeting message
-"""
+
+# if __name__ == "__main__":
+#     # Example usage (can be removed or commented out during testing)
+#     print(add_numbers(2, 3))  # Should print 5
+#     print(subtract_numbers(5, 3))  # Should print 2
+#     fruitloop(15)  # Should print numbers and words as per the rules
+#     print(fibonacci(10))  # Should print 55
+#     print(find_max([1, 2, 3, 4, 5]))  # Should print 5
+#     print(find_min([1, 2, 3, 4, 5]))  # Should print 1
+#     p = Person("Alice", 25)
+#     print(p.greet())  # Should print greeting message
