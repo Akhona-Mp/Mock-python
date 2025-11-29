@@ -11,7 +11,9 @@ Example:
     add_numbers(-1, 4) -> 3
 """
 def add_numbers(a, b):
-    pass
+    num_1 = a
+    num_2 = b
+    return (num_1+num_2)
 
 
 # Exercise 2: Subtract Numbers
@@ -23,7 +25,9 @@ Example:
     subtract_numbers(3, 5) -> -2
 """
 def subtract_numbers(a, b):
-    pass
+    num_1 = a
+    num_2 = b
+    return (num_1-num_2)
 
 
 # Exercise 3: FruitLoop
@@ -42,8 +46,17 @@ Example:
     Loop
 """
 def fruitloop(n):
-    pass
-
+    value_lst = []
+    for value in range(1, n+1):
+        if value % 3 == 0 and value % 5 == 0:
+            value_lst.append('FruitLoop')
+        elif value % 3 == 0:
+            value_lst.append('Fruit')
+        elif value % 5== 0:
+            value_lst.append('Loop')
+        else:
+            value_lst.append(str(value))
+    return value_lst
 
 # Exercise 4: Fibonacci
 """
@@ -53,8 +66,23 @@ Example:
     fibonacci(5) -> 5
     fibonacci(7) -> 13
 """
-def fibonacci(n: int):
-    pass
+# def fibonacci(n: int):
+#     value_lst = []
+#     current = int
+#     for values in range(0, n):
+#         value_lst.append(values)
+   
+#     # while len(value_lst) != 0:
+#     #          try:
+#     #             current = value_lst[0] + value_lst[1]
+#     #             value_lst.pop(0)
+#     #         except
+    
+            
+#     print(current)
+#     pass
+# fibonacci(7)
+
 
 
 # Exercise 5: Find Maximum
@@ -66,7 +94,17 @@ Example:
     find_max([-1,-5,-3]) -> -1
 """
 def find_max(numbers: list):
-    pass
+    current_num = numbers[0]
+    
+    numbers.pop(numbers.index(current_num))
+
+    for values in numbers:
+        if values > current_num:
+            current_num = values
+            continue
+
+    return current_num
+   
 
 
 # Exercise 6: Find Minimum
@@ -78,7 +116,17 @@ Example:
     find_min([-1,-5,-3]) -> -5
 """
 def find_min(numbers: list):
-    pass
+    current_num = numbers[0]
+    
+    numbers.pop(numbers.index(current_num))
+
+    for values in numbers:
+        if values < current_num:
+            current_num = values
+            continue
+
+    return current_num
+ 
 
 
 # Exercise 7: Person Class
@@ -98,10 +146,12 @@ Example:
 """
 class Person:
     def __init__(self, name: str, age: int):
-        pass
+        self.name = name
+        self.age = age
 
     def greet(self):
-        pass
+        return f'Hello, my name is {self.name} and I am {str(self.age)} years old'
+
 
 
 
